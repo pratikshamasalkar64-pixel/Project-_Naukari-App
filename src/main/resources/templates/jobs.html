@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Jobs</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container" style="width:600px;">
+    <h2>Available Jobs</h2>
+
+    <div th:each="job : ${jobs}" class="job-card">
+
+        <h3 th:text="${job.title}"></h3>
+        <p th:text="${job.id}"></p>
+        <p>Company: <span th:text="${job.company}"></span></p>
+        <p>Location: <span th:text="${job.location}"></span></p>
+        <p>Salary: <span th:text="${job.salary}"></span></p>
+
+        <!-- 🔥 FIXED BUTTON -->
+        <form action="/applyJob" method="post">
+            <input type="hidden" name="jobId"  th:value="${job.id}" />
+            <input type="submit" value="Apply"  style="background-color:blue; color:white; padding:8px; cursor:pointer; border:none;" />
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
